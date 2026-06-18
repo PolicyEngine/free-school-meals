@@ -1,0 +1,266 @@
+{
+  "year": 2027,
+  "fiscal_year_label": "2027-28",
+  "package_versions": {
+    "policyengine": "4.11.0"
+  },
+  "methods": {
+    "baseline": "Under true 2027 law a primary pupil is covered for free school meals if PolicyEngine's imputed free_school_meals is positive, or the household receives any passport benefit (Universal Credit \u2014 any household from September 2026 \u2014 Income Support, income-based JSA, income-related ESA, Pension Credit guarantee, or Child Tax Credit without Working Tax Credit). All read from the PolicyEngine microsimulation and summed with survey weights.",
+    "reform": "The reform makes every primary-school pupil eligible. Universal Infant FSM already covers Reception-Year 2, so the marginal population is the junior years (age >= 7). Newly-eligible pupils are junior primary pupils not already covered under 2027 law.",
+    "take_up": "Each eligible pupil takes a meal with probability equal to the take-up rate, drawn per person with a fixed seed (PolicyEngine UK's would_claim convention). Meals served are computed for the baseline and the reform with the SAME draw; the additional cost is the difference, so take-up applies to both sides and already-eligible pupils cancel.",
+    "value": "Each additional meal is valued at the dataset's imputed free_school_meals value, the survey-weighted mean over current recipients \u2014 read from PolicyEngine, not hard-coded. For comparison the IFS values a meal at ~\u00a3460/pupil/year.",
+    "scope": "Restricted to England via PolicyEngine's country variable; free school meals policy is devolved."
+  },
+  "reform_definition": {
+    "uifsm_max_age": 7,
+    "primary_enrolment_value": "PRIMARY",
+    "scope_country": "ENGLAND",
+    "random_seed": 0
+  },
+  "assumptions": {
+    "take_up_rate": {
+      "value": 0.89,
+      "description": "Share of eligible pupils who actually take a universal primary free school meal. London's Mayor-funded universal primary FSM averaged 89.1% meal take-up across 2023/24; the IFS universal-primary pilot projected ~90%; DfE's general assumed FSM take-up is 89%.",
+      "url": "https://urbanhealth.org.uk/wp-content/uploads/2024/11/IoUH-Free-School-Meals-Report.pdf"
+    },
+    "take_up_sensitivity": [
+      0.8,
+      0.85,
+      0.89,
+      0.95,
+      1.0
+    ]
+  },
+  "policy_unmodelled": {
+    "universal_infant_fsm": {
+      "value": 7,
+      "description": "Universal Infant Free School Meals: all pupils in Reception, Year 1 and Year 2 receive a free lunch regardless of income (since 2014). The universal-primary reform's marginal cost is therefore the junior years only (Years 3-6, modelled as age >= 7).",
+      "url": "https://www.gov.uk/government/publications/universal-infant-free-school-meals-uifsm-2026-to-2027/universal-infant-free-school-meal-uifsm-temporary-funding-adjustment-in-2026-to-2027"
+    },
+    "uc_expansion_2026": {
+      "value": null,
+      "description": "From September 2026 the \u00a37,400 net-earnings test was abolished: every child in a Universal Credit household is eligible for free school meals. The 2027 baseline therefore treats all UC-household pupils as already covered.",
+      "url": "https://www.gov.uk/government/publications/free-school-meals-expansion-grant-2026-to-2027/free-school-meals-expansion-grant-methodology"
+    },
+    "passport_benefits": {
+      "value": null,
+      "description": "Full current-law FSM passport list (HoC Library, 'Free school meals in England', Oct 2025): Universal Credit (any household from Sept 2026), Income Support, income-based JSA, income-related ESA, the guarantee element of Pension Credit, Child Tax Credit (income <= \u00a316,190 and not on Working Tax Credit), plus asylum (Part VI) and own-right routes (not separately modelled). By 2027 the legacy routes are ~0 in the data \u2014 migrated to Universal Credit.",
+      "url": "https://commonslibrary.parliament.uk/free-school-meals-in-england/"
+    }
+  },
+  "official_stats": {
+    "ifs_universal_primary": {
+      "annual_cost_england_bn": 1.0,
+      "annual_cost_with_barnett_bn": 0.95,
+      "upfront_capital_bn": 0.27,
+      "meal_value_per_pupil_year": 460,
+      "covers": "Years 3-6 (Reception-Year 2 already on UIFSM)",
+      "description": "IFS costing of universal free school meals for all primary pupils in England: around \u00a31bn a year (\u00a3950m including Barnett funding for the devolved nations) plus up to ~\u00a3270m one-off capital, valuing a meal at ~\u00a3460/pupil/year, measured over a pre-Sept-2026 baseline.",
+      "source": "https://ifs.org.uk/articles/universal-free-school-meals-are-back-table",
+      "policy_menu_source": "https://ifs.org.uk/sites/default/files/2023-03/The-policy-menu-for-school-lunches-options-and-trade-offs-in-expanding-free-school-meals-in-England.pdf"
+    },
+    "dfe_pupils": {
+      "state_primary_pupils_england": 4500000,
+      "period_label": "January 2024",
+      "description": "Number of pupils in state-funded primary schools in England, used to validate the modelled primary-school population.",
+      "source": "https://explore-education-statistics.service.gov.uk/find-statistics/school-pupils-and-their-characteristics/2024-25"
+    },
+    "dfe_fsm_eligible": {
+      "eligible_pupils": 2200000,
+      "share_of_pupils": 0.257,
+      "period_label": "January 2025",
+      "description": "Pupils eligible for benefit-based free school meals in England, all ages \u2014 25.7% of pupils (January 2025), the pre-expansion means-tested caseload.",
+      "source": "https://explore-education-statistics.service.gov.uk/find-statistics/school-pupils-and-their-characteristics/2024-25"
+    },
+    "dfe_fsm_expansion": {
+      "additional_children": 500000,
+      "total_claiming_2026_27": 4020000,
+      "children_lifted_from_poverty": 100000,
+      "spending_review_funding_bn": 1.0,
+      "spending_review_period": "2026 to 2029",
+      "description": "DfE estimate of the September 2026 Universal Credit FSM expansion: over 500,000 additional children, over \u00a31bn across the 2026-2029 spending review, lifting ~100,000 children out of poverty.",
+      "source": "https://explore-education-statistics.service.gov.uk/find-statistics/estimate-of-additional-children-claiming-free-school-meals-following-expansion-of-eligibility/2025"
+    },
+    "statutory_meal_rate": {
+      "rate_per_meal_2024_25": 2.58,
+      "rate_per_meal_2025_26": 2.61,
+      "school_days_assumption": 190,
+      "annual_per_pupil_2025_26": 496,
+      "description": "Government per-meal funding rate paid to schools (\u00a32.58 in 2024/25, \u00a32.61 in 2025/26), shown for comparison with the dataset's imputed per-pupil free-school-meal value. The annual equivalent assumes ~190 school days.",
+      "source": "https://www.theschoolfoodpeople.co.uk/news/study-finds-free-school-meals-could-cost-schools-over-ps310m-year"
+    }
+  },
+  "value_per_child": 688.3612368983773,
+  "baseline": {
+    "scope": "England",
+    "n_primary_all_ages": 4593335.271700587,
+    "n_primary_juniors": 2882164.1250147345,
+    "n_covered_juniors": 1571698.8266117338,
+    "n_uncovered_juniors": 1310465.2984030007,
+    "n_meals_served": 1427973.9209107521,
+    "coverage_components": {
+      "receives_fsm": 700512.9511493256,
+      "universal_credit": 870384.8478807732
+    }
+  },
+  "reform": {
+    "population_label": "All primary-school pupils (England)",
+    "n_newly_eligible": 1310465.2984030005,
+    "take_up_rate": 0.89,
+    "n_additional_meals": 1173960.0527116992,
+    "n_meals_served": 2601933.9736224515,
+    "additional_cost_bn": 0.8081085939539095,
+    "avg_value_per_child": 688.3612368983773,
+    "sensitivity": [
+      {
+        "take_up_rate": 0.8,
+        "claiming": 965968.7840718525,
+        "additional_cost_bn": 0.664935467008922
+      },
+      {
+        "take_up_rate": 0.85,
+        "claiming": 1089618.653427042,
+        "additional_cost_bn": 0.750051244020583
+      },
+      {
+        "take_up_rate": 0.89,
+        "claiming": 1173960.0527116992,
+        "additional_cost_bn": 0.8081085939539095
+      },
+      {
+        "take_up_rate": 0.95,
+        "claiming": 1241894.3475070503,
+        "additional_cost_bn": 0.8548719291470563
+      },
+      {
+        "take_up_rate": 1.0,
+        "claiming": 1310465.2984030005,
+        "additional_cost_bn": 0.9020735137210906
+      }
+    ],
+    "poverty": {
+      "all_people": {
+        "baseline_rate": 0.09850257251754754,
+        "reform_rate": 0.09740670903579915,
+        "rate_change_pp": -0.10958634817483937,
+        "headcount_lifted": 78427.53158307076
+      },
+      "children": {
+        "baseline_rate": 0.12849124860900402,
+        "reform_rate": 0.12507509483505072,
+        "rate_change_pp": -0.34161537739532954,
+        "headcount_lifted": 51601.51560652256
+      }
+    },
+    "breakdowns": {
+      "region": [
+        {
+          "group": "East of England",
+          "newly_eligible": 252246.68539342377,
+          "additional_cost_bn": 0.16901459356947238
+        },
+        {
+          "group": "South East",
+          "newly_eligible": 232670.7554550916,
+          "additional_cost_bn": 0.12790436362792276
+        },
+        {
+          "group": "London",
+          "newly_eligible": 202059.17254039366,
+          "additional_cost_bn": 0.11850131604837483
+        },
+        {
+          "group": "North West",
+          "newly_eligible": 167759.46894418076,
+          "additional_cost_bn": 0.10882551352448602
+        },
+        {
+          "group": "West Midlands",
+          "newly_eligible": 130709.33341430873,
+          "additional_cost_bn": 0.07436262452700043
+        },
+        {
+          "group": "South West",
+          "newly_eligible": 105765.6762477206,
+          "additional_cost_bn": 0.06824897833332337
+        },
+        {
+          "group": "Yorkshire",
+          "newly_eligible": 96623.63370886724,
+          "additional_cost_bn": 0.06172521113138838
+        },
+        {
+          "group": "East Midlands",
+          "newly_eligible": 69330.92630856112,
+          "additional_cost_bn": 0.044688149577684314
+        },
+        {
+          "group": "North East",
+          "newly_eligible": 53299.64639045298,
+          "additional_cost_bn": 0.03483784361425701
+        }
+      ],
+      "household_type": [
+        {
+          "group": "Couple with children",
+          "newly_eligible": 1243243.451531767,
+          "additional_cost_bn": 0.7640192998018523
+        },
+        {
+          "group": "Lone parent",
+          "newly_eligible": 67221.84687123355,
+          "additional_cost_bn": 0.044089294152057194
+        }
+      ],
+      "income_quintile": [
+        {
+          "group": "1",
+          "newly_eligible": 388579.45632051677,
+          "additional_cost_bn": 0.24613648957669632
+        },
+        {
+          "group": "2",
+          "newly_eligible": 159937.07528994605,
+          "additional_cost_bn": 0.10600355041330183
+        },
+        {
+          "group": "3",
+          "newly_eligible": 269973.97842339426,
+          "additional_cost_bn": 0.15269493345319973
+        },
+        {
+          "group": "4",
+          "newly_eligible": 217030.52362633497,
+          "additional_cost_bn": 0.12865948757477544
+        },
+        {
+          "group": "5",
+          "newly_eligible": 274750.29630752094,
+          "additional_cost_bn": 0.17450140650442772
+        }
+      ],
+      "income_quartile": [
+        {
+          "group": "1",
+          "newly_eligible": 404333.565884836,
+          "additional_cost_bn": 0.25690473759000665
+        },
+        {
+          "group": "2",
+          "newly_eligible": 260893.6857530214,
+          "additional_cost_bn": 0.17238056601291488
+        },
+        {
+          "group": "3",
+          "newly_eligible": 339054.1298537925,
+          "additional_cost_bn": 0.18419192397569767
+        },
+        {
+          "group": "4",
+          "newly_eligible": 306183.91691135056,
+          "additional_cost_bn": 0.1946313663752903
+        }
+      ]
+    }
+  }
+}

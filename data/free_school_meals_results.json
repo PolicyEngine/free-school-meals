@@ -100,7 +100,8 @@
     "n_meals_served": 1427973.9209107521,
     "coverage_components": {
       "receives_fsm": 700512.9511493256,
-      "universal_credit": 870384.8478807732
+      "universal_credit": 870384.8478807732,
+      "other_passport": 801.0275816349313
     }
   },
   "reform": {

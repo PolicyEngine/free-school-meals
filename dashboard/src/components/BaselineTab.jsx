@@ -26,6 +26,7 @@ export default function BaselineTab({ data }) {
       label: "Universal Credit household (September 2026 expansion)",
       n: baseline.coverage_components.universal_credit,
     },
+    { label: "Other passport benefit", n: baseline.coverage_components.other_passport },
     { label: "Not yet covered", n: baseline.n_uncovered_juniors },
   ];
 

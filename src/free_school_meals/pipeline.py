@@ -301,6 +301,14 @@ def run(args: argparse.Namespace) -> None:
                 "universal_credit": float(
                     (junior_primary & ~receives_fsm & (passport["universal_credit"] > 0)).sum()
                 ),
+                "other_passport": float(
+                    (
+                        junior_primary
+                        & ~receives_fsm
+                        & (passport["universal_credit"] == 0)
+                        & covered
+                    ).sum()
+                ),
             },
         },
         "reform": {
